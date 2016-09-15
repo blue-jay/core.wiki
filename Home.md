@@ -1,1 +1,1 @@
-- [Use Gorm with Blue Jay](/wiki/Gorm-Driver)
+- [Use Gorm with Blue Jay](Gorm-Driver)
