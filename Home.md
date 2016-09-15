@@ -1,1 +1,1 @@
-Welcome to the core wiki!
+- [Use Gorm with Blue Jay](/wiki/Gorm-Driver)
