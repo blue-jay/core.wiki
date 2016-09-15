@@ -1,3 +1,5 @@
+# MySQL Driver
+
 To use gorm with Blue Jay, you can add this file to storage/driver/gorm/gorm.go:
 
 ```
@@ -167,6 +169,8 @@ func setDefaults() Info {
 }
 ```
 
+# Example Model
+
 This is an example of the blue-jay/blueprint/model/user/user.go file would look after switching to Gorm:
 
 ```
@@ -234,6 +238,8 @@ func Create(firstName, lastName, email, password string) error {
 	return model.StandardError(database.SQL.Create(item).Error)
 }
 ```
+
+# Model Package
 
 The other change you'd need to make is to change is blue-jay/blueprint/model/model.go to look like this:
 
