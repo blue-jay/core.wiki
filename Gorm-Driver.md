@@ -171,7 +171,7 @@ func setDefaults() Info {
 
 # Example Model
 
-This is an example of the blue-jay/blueprint/model/user/user.go file would look after switching to Gorm:
+This is an example of how to change the blue-jay/blueprint/model/user/user.go file to work with Gorm:
 
 ```
 // Package user provides access to the user table in the MySQL database.
@@ -241,7 +241,7 @@ func Create(firstName, lastName, email, password string) error {
 
 # Model Package
 
-The other change you'd need to make is to change is blue-jay/blueprint/model/model.go to look like this:
+The other change you'd need to make is to update the blue-jay/blueprint/model/model.go file:
 
 ```
 // Package model provides error standardization for the models.
