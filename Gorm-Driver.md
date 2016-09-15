@@ -166,3 +166,101 @@ func setDefaults() Info {
 	return ci
 }
 ```
+
+This is an example of the blue-jay/blueprint/model/user/user.go file would look after switching to Gorm:
+
+```
+// Package user provides access to the user table in the MySQL database.
+package user
+
+import (
+	"time"
+
+	database "github.com/blue-jay/blueprint/lib/gorm"
+	"github.com/blue-jay/blueprint/model"
+
+	"github.com/go-sql-driver/mysql"
+)
+
+// User table.
+type User struct {
+	ID         uint32 `db:"id"`
+	FirstName  string `db:"first_name"`
+	LastName   string `db:"last_name"`
+	Email      string `db:"email"`
+	Password   string `db:"password"`
+	UserStatus UserStatus
+	StatusID   uint8          `db:"status_id"`
+	CreatedAt  mysql.NullTime `db:"created_at"`
+	UpdatedAt  mysql.NullTime `db:"updated_at"`
+	DeletedAt  mysql.NullTime `db:"deleted_at"`
+}
+
+// TableName for user table.
+func (User) TableName() string {
+	return "user"
+}
+
+// UserStatus table.
+type UserStatus struct {
+	ID        uint8     `db:"id"`
+	Status    string    `db:"status"`
+	CreatedAt time.Time `db:"created_at"`
+	UpdatedAt time.Time `db:"updated_at"`
+	DeletedAt time.Time `db:"deleted_at"`
+}
+
+// TableName for user_status table.
+func (UserStatus) TableName() string {
+	return "user_status"
+}
+
+// ByEmail gets user information from email.
+func ByEmail(email string) (User, error) {
+	result := User{}
+	return result, model.StandardError(database.SQL.Where("email = ?", email).
+		First(&result).Error)
+}
+
+// Create creates user.
+func Create(firstName, lastName, email, password string) error {
+	item := &User{
+		FirstName: firstName,
+		LastName:  lastName,
+		Email:     email,
+		Password:  password,
+		StatusID:  1,
+	}
+	return model.StandardError(database.SQL.Create(item).Error)
+}
+```
+
+The other change you'd need to make is to change is blue-jay/blueprint/model/model.go to look like this:
+
+```
+// Package model provides error standardization for the models.
+package model
+
+import (
+	"database/sql"
+	"errors"
+
+	"github.com/jinzhu/gorm"
+)
+
+var (
+	// ErrNoResult is when no results are found.
+	ErrNoResult = errors.New("Result not found.")
+)
+
+// StandardError returns a model defined error.
+func StandardError(err error) error {
+	if err == sql.ErrNoRows {
+		return ErrNoResult
+	} else if err == gorm.ErrRecordNotFound {
+		return ErrNoResult
+	}
+
+	return err
+}
+```
